@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026.11.03
+
+### What Changed
+- Ctrl+Alt+H runs `kiro-premium-hint hyprland` (kiro-wayland-dotfiles) instead of an inline `sh -c` with an English
+  notify-send. The notification about the premium app is now translated in 13 languages, and it gains the "Get KiroTux" button that opens the KiroTux page.
+
+### Technical Details
+- Same behaviour: the premium app opens when it is installed; otherwise the notification shows with its
+  "Get KiroTux" button. The text and logic live once in kiro-wayland-dotfiles, which this edition depends on.
+
+### Files Modified
+- etc/skel/.config/kiro-hyprland-noctalia/hyprland.lua
+
 ## 2026.10.24
 
 ### What Changed
