@@ -26,4 +26,31 @@
 #   so the portals still pick the Hyprland backend.
 #####################################################################
 
+# A user made before this edition was installed has no config folder, and Hyprland refuses a --config path that
+# does not exist: the login fell back to the greeter. kiro-seed-config (kiro-system-files) copies the folder from
+# /etc/skel when it is missing; guarded, since this package does not depend on kiro-system-files.
+[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/kiro-hyprland-noctalia || true
+
+# Alacritty: a user without a config gets one that imports noctalia's terminal colours and keeps Kiro's see-through
+# window. noctalia's own apply.sh no longer creates it: it will not hide /etc/alacritty/alacritty.toml
+# (kiro-system-files). The import is a multi-line list, so apply.sh can add to it. A one-line list that apply.sh
+# already broke ("a"    "b", no comma; alacritty then refuses the whole file) is repaired.
+alac="$HOME/.config/alacritty/alacritty.toml"
+if [ ! -e "$alac" ] && [ ! -L "$alac" ]; then
+    mkdir -p "${alac%/*}" && cat > "$alac" <<'EOF' || true
+# Created at login by kiro-hyprland-noctalia: noctalia's terminal colours (themes/noctalia.toml, rewritten by noctalia on every
+# theme change) and a see-through window. Add your own settings below.
+[general]
+import = [
+    "~/.config/alacritty/themes/noctalia.toml",
+]
+
+[window]
+opacity = 0.8
+EOF
+fi
+if [ -f "$alac" ] && grep -q '^import = \[.*"[[:space:]][[:space:]]*"' "$alac"; then
+    sed -i 's/^\(import = \[.*"\)[[:space:]][[:space:]]*"/\1, "/' "$alac" || true
+fi
+
 exec uwsm start -e -D Hyprland -- start-hyprland -- --config "$HOME/.config/kiro-hyprland-noctalia/hyprland.lua" "$@"

@@ -16,6 +16,7 @@
   super + shift + M       Spotify
   super + ctrl + shift + A  AI agent (claude in your terminal)
   super + D               App launcher (noctalia)
+  super + shift + D       App launcher (noctalia)
   super + Space           App launcher (noctalia)
   super + ctrl + Return   App launcher (noctalia)
   super + S               Control center (noctalia)

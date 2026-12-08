@@ -295,6 +295,7 @@ bind(mod .. " + SHIFT + B",      "Browser",           run(browser))
 bind(mod .. " + SHIFT + M",      "Spotify",           run("spotify"))
 bind(mod .. " + CTRL + SHIFT + A", "AI agent",        run(term .. " -e claude"))
 bind(mod .. " + D",              "App launcher",      run(launcher))
+bind(mod .. " + SHIFT + D",      "App launcher",      run(launcher))
 bind(mod .. " + Space",          "App launcher",      run(launcher))
 bind(mod .. " + CTRL + Return",  "App launcher",      run(launcher))
 bind(mod .. " + S",              "Control center",    run(controlcenter))
@@ -427,8 +428,8 @@ bind("XF86AudioMicMute",      "Mic mute",       run("wpctl set-mute @DEFAULT_AUD
 bind("XF86AudioPlay",         "Play / pause",   run("playerctl play-pause"))
 bind("XF86AudioNext",         "Next track",     run("playerctl next"))
 bind("XF86AudioPrev",         "Previous track", run("playerctl previous"))
-bind("XF86MonBrightnessUp",   "Brightness up",  run("brightnessctl set 5%+"))
-bind("XF86MonBrightnessDown", "Brightness down",run("brightnessctl set 5%-"))
+bind("XF86MonBrightnessUp",   "Brightness up",  run("brightnessctl -c backlight set 5%+"))
+bind("XF86MonBrightnessDown", "Brightness down",run("brightnessctl -c backlight set 5%-"))
 
 -- Screenshots
 -- kiro-screenshot (kiro-wayland-dotfiles): PNG in ~/Pictures/Screenshots + clipboard + notify.

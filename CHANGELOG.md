@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026.12.08
+
+### What Changed
+- **Config folder created at login** when it is missing (a desktop installed after the user was made never got it from skel), through kiro-seed-config from kiro-system-files.
+- Alacritty gets the noctalia colours and see-through at login; a broken import is repaired.
+- Super+Shift+D opens the app launcher too; brightness keys limited to the backlight.
+
+### Technical Details
+- Promoted from the testing twin kiro-hyprland-noctalia-nemesis (8baa3e4): its tested files copied in, not merged, so the twin's docs and package name stay there.
+- Tested on the twin on picard and riker (logins as new and existing users, break test, ATT install test 2026-12-08).
+
+### Files Modified
+- `etc/skel/.config/kiro-hyprland-noctalia/hyprland.lua`
+- `etc/skel/.config/kiro-hyprland-noctalia/keybindings.txt`
+- `usr/bin/kiro-hyprland-noctalia-session`
+
 ## 2026.12.02
 
 ### What Changed
