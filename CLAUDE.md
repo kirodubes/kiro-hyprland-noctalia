@@ -11,6 +11,13 @@ of the KIROTUX Wayland line paired with noctalia v5 (sibling to
 ## Edition spec (the WM-variable matrix)
 - **Compositor:** Hyprland (wlroots-family, tiling). Config reused from the
   `kiro-hyprland` edition, waybar stack swapped for noctalia.
+- **Layered defaults (2026-12-28):** edit Kiro's defaults in `etc/skel/.config/kiro-hyprland-noctalia/hyprland.lua` as before.
+  The recipe ships that file as the golden copy in `/usr/share/kiro/kiro-hyprland-noctalia/` and puts
+  `usr/share/kiro-hyprland-noctalia/loader.lua` in skel as `hyprland.lua`. The loader reads the golden copy, which reads the
+  user's `custom.lua`, then the Premium app's `appearance.lua`. The session wrapper swaps in the loader at login, only for a
+  file whose hash Kiro once shipped (`shipped-hashes.txt`, made from git history: commit before building). Never prepend the
+  golden folder to `package.path`: it holds a `custom.lua` too, which would hide the user's.
+  Not covered: noctalia's own `~/.config/noctalia/00-kiro.toml`, which belongs to `kiro-noctalia` (both noctalia editions).
 - **Config language:** Lua (`hl.*` API, Hyprland 0.55+). Single file
   `etc/skel/.config/kiro-hyprland-noctalia/hyprland.lua` (monolithic, like the
   waybar edition — not split into modules).
