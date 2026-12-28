@@ -17,7 +17,7 @@ of the KIROTUX Wayland line paired with noctalia v5 (sibling to
   user's `custom.lua`, then the Premium app's `appearance.lua`. The session wrapper swaps in the loader at login, only for a
   file whose hash Kiro once shipped (`shipped-hashes.txt`, made from git history: commit before building). Never prepend the
   golden folder to `package.path`: it holds a `custom.lua` too, which would hide the user's.
-  Not covered: noctalia's own `~/.config/noctalia/00-kiro.toml`, which belongs to `kiro-noctalia` (both noctalia editions).
+  Noctalia's own defaults: `kiro-noctalia` (`/etc/xdg/noctalia/`); the wrapper sets an old copy aside.
 - **Config language:** Lua (`hl.*` API, Hyprland 0.55+). Single file
   `etc/skel/.config/kiro-hyprland-noctalia/hyprland.lua` (monolithic, like the
   waybar edition — not split into modules).

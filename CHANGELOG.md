@@ -2,6 +2,13 @@
 
 ## 2026.12.28
 
+### Noctalia's own defaults follow updates too
+
+- **What Changed:** a changed Kiro default for the bar, the dock or the idle times now reaches existing users as well.
+- **Technical Details:** the session wrapper runs `drop-old-copy` from `kiro-noctalia`, which sets an untouched old copy in the home aside; the
+  defaults are in `/etc/xdg/noctalia/` now.
+- **Files Modified:** `usr/bin/kiro-hyprland-noctalia-session`
+
 ### Updates now reach people who already use this edition
 
 - **What Changed:** a new key or a fix in Kiro's Hyprland config reaches existing users with the package update, at their next login.

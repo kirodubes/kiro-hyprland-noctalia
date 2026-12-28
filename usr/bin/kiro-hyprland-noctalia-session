@@ -140,4 +140,7 @@ refresh_files() {
 layer_defaults || true
 refresh_files || true
 
+# Noctalia's defaults come from /etc/xdg/noctalia (kiro-noctalia); an untouched old copy in the home is set aside.
+[ -x /usr/share/kiro-noctalia/drop-old-copy ] && /usr/share/kiro-noctalia/drop-old-copy || true
+
 exec uwsm start -e -D Hyprland -- start-hyprland -- --config "$HOME/.config/kiro-hyprland-noctalia/hyprland.lua" "$@"
